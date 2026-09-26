@@ -41,10 +41,11 @@ def spawn_stone_counters(
     board_bounds: pygame.Rect = context.render.textures[Texture.BOARD].get_rect()
     board_bounds.center = context.render.canvas.get_rect().center
 
-    counter_scale: int = round(BOARD_SIZE / COUNTER_UI_SCALE_RATIO)
+    counter_scale_x: int = round(BOARD_SIZE / COUNTER_UI_SCALE_RATIO)
+    counter_scale_y: int = round(BOARD_SIZE / (2*COUNTER_UI_SCALE_RATIO))
 
-    black_counter_rect: pygame.Rect = pygame.Rect(0, 0, counter_scale, counter_scale)
-    white_counter_rect: pygame.Rect = pygame.Rect(0, 0, counter_scale, counter_scale)
+    black_counter_rect: pygame.Rect = pygame.Rect(0, 0, counter_scale_x, counter_scale_y)
+    white_counter_rect: pygame.Rect = pygame.Rect(0, 0, counter_scale_x, counter_scale_y)
 
     horizontal_ui_spacer = 2 * UI_SPACER
     black_counter_rect.bottomleft = board_bounds.move(
@@ -211,13 +212,14 @@ def spawn_timers(context: AppContext) -> None:
     board_bounds: pygame.Rect = context.render.textures[Texture.BOARD].get_rect()
     board_bounds.center = context.render.canvas.get_rect().center
 
-    clock_scale: int = round(BOARD_SIZE / COUNTER_UI_SCALE_RATIO)
+    clock_scale_x: int = round(BOARD_SIZE / COUNTER_UI_SCALE_RATIO)
+    clock_scale_y: int = round(BOARD_SIZE / (COUNTER_UI_SCALE_RATIO*2))
 
-    black_clock_rect: pygame.Rect = pygame.Rect(0, 0, clock_scale, clock_scale)
-    white_clock_rect: pygame.Rect = pygame.Rect(0, 0, clock_scale, clock_scale)
+    black_clock_rect: pygame.Rect = pygame.Rect(0, 0, clock_scale_x, clock_scale_y)
+    white_clock_rect: pygame.Rect = pygame.Rect(0, 0, clock_scale_x, clock_scale_y)
 
-    black_clock_rect.topleft = board_bounds.move(UI_SPACER, 0).midright
-    white_clock_rect.topright = board_bounds.move(-UI_SPACER, 0).midleft
+    black_clock_rect.bottomleft = board_bounds.move(UI_SPACER, 0).bottomright
+    white_clock_rect.bottomright = board_bounds.move(-UI_SPACER, 0).bottomleft
 
     spawn(
         context,
@@ -245,8 +247,8 @@ def spawn_timers(context: AppContext) -> None:
 
     black_text_rect = black_clock_text.get_rect()
     white_text_rect = white_clock_text.get_rect()
-    black_text_rect.midbottom = black_clock_rect.move(0, CLOCK_OFFSET).midbottom
-    white_text_rect.midbottom = white_clock_rect.move(0, CLOCK_OFFSET).midbottom
+    black_text_rect.center = black_clock_rect.move(0,CLOCK_OFFSET).center
+    white_text_rect.center = white_clock_rect.move(0,CLOCK_OFFSET).center
 
     spawn_from_surface(
         context,

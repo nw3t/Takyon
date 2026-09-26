@@ -148,6 +148,7 @@ class Texture(Enum):
     STONE_BAG = "StoneBag"
     STONE_COUNTER = "StoneCounter"
     TILE = "Tile"
+    UIButton = "UIButton"
     BLACK_CAP = "BlackCap"
     BLACK_FLAT = "BlackFlat"
     BLACK_PIP = "BlackPip"

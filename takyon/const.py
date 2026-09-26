@@ -54,17 +54,15 @@ UI_SPACER: int = 40
 PIP_CLUSTER: int = 5
 PIP_GAP: int = 8
 PIP_LINE: int = 15
-PIP_OFFSET: tuple[int, int] = (48, -55)
+PIP_OFFSET: tuple[int, int] = (48, -60)
 PIP_SCALE: int = 20
 PIP_SPACER: int = 18
 
 CLOCK_START_SECONDS = 900.0
-CLOCK_OFFSET: int = -64
+CLOCK_OFFSET: int = -20
 SHADOW_OFFSET: int = 3
 
-#####################
-# Kill this thing and make proper counter sprites that don't need it
-COUNTER_UI_SCALE_RATIO: float = 2.5
+COUNTER_UI_SCALE_RATIO: float = 2.4
 
 BAG_TOOLTIP = "Left Click: pick up stone\nRight Click: pick up capstone"
 STONE_COVERAGE: float = 0.9  # As a percentage of tile size

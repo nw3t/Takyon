@@ -93,6 +93,7 @@ def initialize_takyon_context() -> AppContext:
         Texture.BG: pygame.image.load(SINGLES_DIR / "Bg.png").convert_alpha(),
         Texture.BOARD: pygame.image.load(SINGLES_DIR / "Board.png").convert_alpha(),
         Texture.TILE: pygame.image.load(SINGLES_DIR / "Tile.png").convert_alpha(),
+        Texture.UIButton: pygame.image.load(SINGLES_DIR / "UIButton.png").convert_alpha(),
         Texture.BLACK_CLOCK: pygame.image.load(
             SINGLES_DIR / "BlackClock.png"
         ).convert_alpha(),
